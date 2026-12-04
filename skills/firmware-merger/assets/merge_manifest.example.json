@@ -1,0 +1,29 @@
+{
+  "run_id": "example",
+  "platform": "stm32f103zet6",
+  "layout": "stm32f103ze-boot16-app1-230-v1",
+  "source": "s7b",
+  "boot": {
+    "path": "C:/project/BootLoader/build/Boot.bin",
+    "size": 654,
+    "address": 134217728,
+    "sha256": "5a9cda0c0ae3d996d0426934578325b175e7930e48626baf7c80d31b98f3505a"
+  },
+  "app1": {
+    "path": "build/Template.bin",
+    "size": 22324,
+    "address": 134234112,
+    "sha256": "a74f3b80c5a8f64010d5697d0dc5a760dd800f5c710a7571f1f42723544baab8"
+  },
+  "output": {
+    "path": "outputs/s6/example/merge.bin",
+    "size": 38708,
+    "address": 134217728,
+    "sha256": "00d88d546e3589879c62debfd8f1d595bbfa63108e4128f7a6a440030cd7bd42"
+  },
+  "padding": {
+    "start": 654,
+    "end_exclusive": 16384,
+    "value": 255
+  }
+}

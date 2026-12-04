@@ -211,14 +211,14 @@ embed-ai-assist/
 | S5a | hardware-initializer | 核心处理 | 平台相关硬件初始化 + 硬件能力清单 | 已实现 |
 | S5b | port-contract-and-app | 核心处理 | Port 契约 + APP/协议/驱动（平台无关；S2/S4 均可选降级） | 已实现 |
 | S5c | port-implementer | 核心处理 | Port 实现（依赖 S5a 能力清单 + S5b 契约；per-peripheral 增量生成 + code-fix 维护入口） | 已实现 |
-| S6 | firmware-merger | 编译构建 | 固件合并（Boot + App、多核、OTA 包等）；**消费 S7b 的 bin 产物**，实际执行顺序 S7b → S6 | 规划中 |
+| S6 | [firmware-merger](skills/firmware-merger/SKILL.md) | 编译构建 | 合并 Boot 与 APP1 的 BIN，输出镜像、SHA256 清单及 S9 烧录基址 | 首版支持 STM32F103ZET6，可独立运行或通过 S12 调用 |
 | S7a | toolchain-setup | 编译构建 | 工具链检测与安装（**可选旁路技能**：已就绪直接 `skipped`；开源工具经用户确认后引导安装并回填 `tool_paths`——全项目唯一 config 写入例外；Keil/IAR/厂家 IDE 仅手动指引） | 已实现（一期：检测跳过 + 手动指引） |
 | S7b | build | 编译构建 | 调用工具链编译工程，双机制：CLI（Keil / IAR / GCC Make / CMake，纯 rule；显式 `gcc_make` 无 Makefile 时自动生成 Makefile + 链接脚本）+ GUI（厂家 IDE 无 CLI 时 Agent 发送编译快捷键，如辉芒微/和泰）；必须产出 bin 供 S6 | 已实现（Keil / GCC-Make CLI 全链路实测通过；IAR/CMake/GUI 按演进路径） |
 | S8 | unit-test | 编译构建 | 主机侧 C 单元测试：候选模块清单、关键/指定/比例/源码变更范围选择、Agent 用例与 Mock、规则层编译运行和结果报告；测试代码放目标工程 `tests/unit/` | 已实现首版（STM32 示例 10 个模块、39 个用例主机实测通过；另 14 个硬件适配模块需实机验证；候选清单比例为暂定值） |
 | S9 | flash | 烧录部署 | 烧录固件到目标板：固件优先级链（`--firmware` > S6 合并固件 > s7b hex > s7b bin，地址=flash_base+offset）→ release/ 发布（SHA256 现场比对，烧的即发布的）→ CLI 烧录 + 日志特征判定；四段式 prepare → flash → analyze（仅失败）→ validate | 已实现（一期：J-Link Commander CLI 全链路实测通过；jflash/stlink/openocd/pyocd/GUI 按演进路径，配置后报错提示） |
 | S10 | serial-monitor | 调试监控 | Windows GUI 主入口 + CLI 高级入口；RX-only 采集、实时显示、独立会话落盘 | 已实现并完成硬件闭环实测（COM128；GUI 开始/停止、日志落盘与 validate 校验通过） |
-| S11 | log-analyzer | 调试监控 | 提取日志错误、关键运行流程、重复现象和事件顺序；每项结论引用可回查证据 | 初版已实现，待实测 |
-| S12 | workflow-runner | 编排 | PyQt6 配置命名工作流方案；Agent 按方案执行，GUI 显示各 Skill 进度与耗时 | 初版已实现，待项目实测 |
+| S11 | log-analyzer | 调试监控 | 提取日志错误、关键运行流程、重复现象和事件顺序；每项结论引用可回查证据 | 初版已实现并完成实测（STM32F103ZET6 串口日志分析报告已生成，证据引用校验通过） |
+| S12 | workflow-runner | 编排 | PyQt6 配置命名工作流方案；Agent 按方案执行，GUI 显示各 Skill 进度与耗时 | 初版已实现并完成闭环实测（STM32F103ZET6：S7b → S8 → S9 → S10 → S11） |
 
 新 Skill 按 `docs/skill_template.md` 模板生成。
 

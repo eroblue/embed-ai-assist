@@ -479,7 +479,7 @@ def hex_fingerprint(hex_path: Path) -> tuple[int, int]:
 
 # ---------------- 固件选择通道 ----------------
 
-# S6 firmware-merger 产物字段探测（S6 未实现，字段名待 S6 落地校准；
+# S6 firmware-merger 产物字段探测（首选规范字段，保留早期字段名；
 # 语义：firmware.status == done 且下列任一路径字段指向存在文件时优先消费）
 _S6_PATH_KEYS = ("merged_path", "firmware_path", "hex_path", "bin_path")
 _S6_BASE_KEYS = ("merged_base_address", "base_address")
@@ -530,6 +530,10 @@ def locate_firmware(ctx: dict, opts: dict) -> dict:
     # ---- 优先级 2：S6 合并固件（state.firmware done 时优先消费）----
     fw = state.get("firmware")
     if isinstance(fw, dict) and fw.get("status") == "done":
+        if fw.get("merged_sha256"):
+            merged = _resolve_state_path(target_root, fw.get("merged_path"))
+            if merged is None or sha256_file(merged) != fw["merged_sha256"]:
+                raise FlashPlanError("S6 合并固件缺失或 SHA256 不匹配，请重新执行 S6")
         for key in _S6_PATH_KEYS:
             p = _resolve_state_path(target_root, fw.get(key))
             if p is not None:

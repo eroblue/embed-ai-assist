@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "requirement": "复位后打印启动标记，检查 APP1 栈和复位向量，通过则跳转，失败则报告并停机",
+      "source": "design_input",
+      "flow": "docs/flow/app_boot_flow.md",
+      "files": [
+        "App/Src/app_boot.c",
+        "App/Src/app.c",
+        "App/Src/main.c",
+        "vectors.S"
+      ],
+      "functions": [
+        "boot_start",
+        "app_start",
+        "app_boot",
+        "enter_app"
+      ],
+      "status": "covered"
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "covered": 1,
+    "partial": 0,
+    "uncovered": 0
+  },
+  "generated_at": "2026-12-04T11:14:03"
+}

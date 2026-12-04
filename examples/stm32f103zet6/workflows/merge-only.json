@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "name": "merge-only",
+  "project_config": "../config.json",
+  "build_target": "App",
+  "steps": [
+    {
+      "id": "S6",
+      "skill": "firmware-merger",
+      "enabled": true,
+      "params": {}
+    }
+  ]
+}

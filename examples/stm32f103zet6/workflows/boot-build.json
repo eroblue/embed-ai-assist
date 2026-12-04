@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "name": "boot-build",
+  "project_config": "../boot.config.json",
+  "build_target": "BootLoader",
+  "steps": [
+    {
+      "id": "S7b",
+      "skill": "build",
+      "enabled": true,
+      "params": {}
+    }
+  ]
+}

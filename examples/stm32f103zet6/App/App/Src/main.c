@@ -7,13 +7,17 @@
  *   → app_init()（模块初始化汇总）→ app_loop()（主循环，不返回）
  */
 #include "app.h"
+#include "uart_port.h"
 
 extern void hal_init(void); /* S5a 硬件初始化总入口（Drivers/BSP/Src/hal_init.c） */
 
 int main(void)
 {
     hal_init();
-    (void)app_init();
+    if (app_init() == 0) {
+        static const uint8_t banner[] = "APP: running\r\n";
+        (void)uart_port_write(UART_PORT_REPORT, banner, sizeof banner - 1u);
+    }
     app_loop();
     return 0;
 }

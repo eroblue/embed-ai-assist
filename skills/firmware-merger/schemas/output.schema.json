@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "running",
+        "done",
+        "failed"
+      ]
+    },
+    "merged_path": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "merged_size": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "merged_base_address": {
+      "anyOf": [
+        {
+          "const": 134217728
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "manifest_path": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "merged_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "error": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "status",
+    "merged_path",
+    "merged_size",
+    "merged_base_address",
+    "manifest_path",
+    "merged_sha256",
+    "error"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "done"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "merged_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "merged_size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "merged_base_address": {
+            "const": 134217728
+          },
+          "manifest_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "merged_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "error": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "merged_path": {
+            "type": "null"
+          },
+          "merged_size": {
+            "type": "null"
+          },
+          "merged_base_address": {
+            "type": "null"
+          },
+          "manifest_path": {
+            "type": "null"
+          },
+          "merged_sha256": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "failed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "error": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "error": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

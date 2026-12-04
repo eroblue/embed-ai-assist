@@ -22,9 +22,9 @@ SKILLS = [
     ("S5a", "hardware-initializer", "硬件初始化"),
     ("S5b", "port-contract-and-app", "接口与应用生成"),
     ("S5c", "port-implementer", "接口实现"),
-    ("S6", "firmware-merger", "固件合并"),
     ("S7a", "toolchain-setup", "工具链配置"),
     ("S7b", "build", "编译构建"),
+    ("S6", "firmware-merger", "固件合并"),
     ("S8", "unit-test", "单元测试"),
     ("S9", "flash", "固件烧录"),
     ("S10", "serial-monitor", "串口采集"),
@@ -151,6 +151,13 @@ def validate_profile(path: Path, data: dict) -> Path:
             if kind == "text" and (not isinstance(value, str) or not value.strip()):
                 raise ValueError(f"{sid}.{key} 应为非空文本")
         seen.add(sid)
+    enabled = [s["id"] for s in data["steps"] if s["enabled"]]
+    if "S6" in enabled:
+        if target != "App":
+            raise ValueError("S6 合并要求方案目标为 App")
+        if ("S7b" in enabled and enabled.index("S7b") > enabled.index("S6")
+                or "S9" in enabled and enabled.index("S9") < enabled.index("S6")):
+            raise ValueError("本轮同时勾选时须按 S7b → S6 → S9 排列")
     if not any(s["enabled"] for s in data["steps"]):
         raise ValueError("至少勾选一个 Skill")
     return config_path

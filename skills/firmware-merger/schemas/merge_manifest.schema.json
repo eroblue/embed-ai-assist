@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "platform": {
+      "const": "stm32f103zet6"
+    },
+    "layout": {
+      "const": "stm32f103ze-boot16-app1-230-v1"
+    },
+    "source": {
+      "enum": [
+        "explicit",
+        "s7b"
+      ]
+    },
+    "boot": {
+      "$ref": "#/$defs/image"
+    },
+    "app1": {
+      "$ref": "#/$defs/image"
+    },
+    "output": {
+      "$ref": "#/$defs/image"
+    },
+    "padding": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_exclusive": {
+          "const": 16384
+        },
+        "value": {
+          "const": 255
+        }
+      },
+      "required": [
+        "start",
+        "end_exclusive",
+        "value"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "run_id",
+    "platform",
+    "layout",
+    "source",
+    "boot",
+    "app1",
+    "output",
+    "padding"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "image": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "address": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "path",
+        "size",
+        "address",
+        "sha256"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

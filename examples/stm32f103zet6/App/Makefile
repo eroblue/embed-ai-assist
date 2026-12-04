@@ -14,7 +14,7 @@ DEFS    := -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER
 INCLUDES:= -ICore/Inc -IDrivers/HAL_Driver/Inc -IApp/Inc -IDrivers/BSP/Inc -IDrivers/Port/Inc -IDrivers/CMSIS
 CFLAGS  := $(CPU) $(DEFS) $(INCLUDES) -O0 -g3 -ffunction-sections -fdata-sections -fno-common -Wall
 ASFLAGS := $(CPU) -x assembler-with-cpp
-LDFLAGS := $(CPU) -TE:/skills/EmbedSoftAutomaticProject/embed-ai-assist/platforms/stm32f103zet6/linker_scripts/stm32f103zet6.ld -Wl,--gc-sections -Wl,-Map=$(BUILD)/$(TARGET).map \
+LDFLAGS := $(CPU) -Tapp1.ld -Wl,--gc-sections -Wl,-Map=$(BUILD)/$(TARGET).map \
            --specs=nano.specs --specs=nosys.specs -Wl,--start-group -lc -lm -Wl,--end-group
 
 # 最后一项为 GNU 语法启动文件（平台库；Keil .s 为 ARMCC 语法不可用）: startup_stm32f10x_hd.s
@@ -85,7 +85,7 @@ all: elf bin hex
 
 elf: $(BUILD)/$(TARGET).elf
 
-$(BUILD)/$(TARGET).elf: $(OBJS) E:/skills/EmbedSoftAutomaticProject/embed-ai-assist/platforms/stm32f103zet6/linker_scripts/stm32f103zet6.ld
+$(BUILD)/$(TARGET).elf: $(OBJS) app1.ld
 	$(CC) $(OBJS) $(LDFLAGS) -o $@
 	$(SIZE) $@
 

@@ -1,0 +1,9 @@
+{
+  "mcu_hint": "STM32F103ZE",
+  "architecture": "flat",
+  "rtos": "none",
+  "power_enabled": false,
+  "language": "c99",
+  "headers": [],
+  "generated_at": "2026-12-04T11:14:03"
+}

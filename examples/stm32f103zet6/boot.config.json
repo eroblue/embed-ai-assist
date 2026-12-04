@@ -1,0 +1,11 @@
+{
+  "platform": "stm32f103zet6",
+  "project": {
+    "name": "STM32F103ZE Boot",
+    "build_target": "BootLoader",
+    "architecture": "flat",
+    "rtos": "none",
+    "build_system": "gcc_make",
+    "flash_offset": 0
+  }
+}

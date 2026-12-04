@@ -1,0 +1,17 @@
+{
+  "flows": [
+    {
+      "module": "app_boot",
+      "file": "docs/flow/app_boot_flow.md",
+      "graph_type": "flowchart",
+      "version": "1.0",
+      "base_version": null,
+      "status": "approved",
+      "hash": "ee6e5d061f257ae05013b6ed882a600d7c6dfcd0cdcbaae846cc4ea104f7189e",
+      "nodes": 6,
+      "edges": 4,
+      "updated_at": "2026-12-04T11:13:32"
+    }
+  ],
+  "updated_at": "2026-12-04T11:13:32"
+}

@@ -2,10 +2,10 @@
   "platform": "stm32f103zet6",
   "project": {
     "build_target": "App",
-    "build_system": "keil",
+    "build_system": "gcc_make",
     "architecture": "layered",
     "rtos": "none",
-    "flash_offset": 0,
+    "flash_offset": 16384,
     "flash_tool": "jlink",
     "serial": {
       "port": null,

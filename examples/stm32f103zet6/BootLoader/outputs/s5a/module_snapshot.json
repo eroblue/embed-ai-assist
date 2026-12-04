@@ -1,0 +1,28 @@
+{
+  "platform": "stm32f103zet6",
+  "rtos": "none",
+  "architecture": "flat",
+  "power": false,
+  "modules": [
+    "clock_init",
+    "nvic_init"
+  ],
+  "domains": {
+    "clock": {
+      "sysclk_hz": 72000000,
+      "hse_hz": null,
+      "lse_hz": null,
+      "ahb_hz": 72000000,
+      "apb1_hz": 72000000,
+      "apb2_hz": 72000000
+    },
+    "gpio": [],
+    "uart": [],
+    "spi": [],
+    "i2c": [],
+    "adc": [],
+    "pwm": [],
+    "fsmc": [],
+    "irq_names": []
+  }
+}

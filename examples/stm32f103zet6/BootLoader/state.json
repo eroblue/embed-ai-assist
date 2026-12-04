@@ -1,1 +1,120 @@
-{}
+{
+  "s7b": {
+    "status": "done",
+    "build_system": "gcc_make",
+    "build_mode": "cli",
+    "build_config": null,
+    "build_target": "BootLoader",
+    "artifact_path": "build/Boot.elf",
+    "artifact_format": "elf",
+    "hex_path": "build/Boot.hex",
+    "bin_path": "build/Boot.bin",
+    "error_count": 0,
+    "warning_count": 0,
+    "build_log": "outputs/s7b/build.log",
+    "build_result": "outputs/s7b/build_result.json",
+    "error_analysis": null,
+    "gui_build_log": null,
+    "bin_warning": null,
+    "error": null,
+    "updated_at": "2026-12-04T11:14:19"
+  },
+  "s5b": {
+    "status": "done",
+    "rtos": "none",
+    "architecture": "flat",
+    "power_enabled": false,
+    "port_manifest": "outputs/s5b/port_interface_manifest.json",
+    "osal_header": null,
+    "power_header": null,
+    "generation_brief": "outputs/s5b/generation_brief.md",
+    "incremental": true,
+    "traceability": "outputs/s5b/traceability.json",
+    "capability_gap": null,
+    "ide_pending_files": "outputs/s5b/ide_pending_files.json",
+    "error": null,
+    "updated_at": "2026-12-04T11:14:04",
+    "port_headers": [],
+    "app_sources": [
+      "App/Src/app.c",
+      "App/Src/app_boot.c"
+    ],
+    "app_headers": [
+      "App/Inc/app.h",
+      "App/Inc/app_boot.h"
+    ],
+    "app_task_sources": [],
+    "protocol_sources": [],
+    "driver_sources": [],
+    "driver_headers": [],
+    "main_source": "App/Src/main.c",
+    "flows": [
+      {
+        "file": "docs/flow/app_boot_flow.md",
+        "module": "app_boot",
+        "version": "1.0",
+        "status": "approved"
+      }
+    ],
+    "flow_diffs": {
+      "app_boot": "full"
+    }
+  },
+  "chip": {
+    "mcu_family": "STM32F1",
+    "pin_count": 144,
+    "pins_path": "../App/outputs/chip_info/pins.json",
+    "registers_path": "../App/outputs/chip_info/registers.json",
+    "clock_tree_path": "../App/outputs/chip_info/clock_tree.json",
+    "peripherals_path": "../App/outputs/chip_info/peripherals.json",
+    "extract_status": "success"
+  },
+  "circuit": {
+    "parse_status": "partial",
+    "netlist_path": "../App/outputs/circuit_netlist.json",
+    "facts": {
+      "verify_status": "partial",
+      "facts_path": "../App/outputs/circuit_facts.json"
+    }
+  },
+  "s5a": {
+    "status": "done",
+    "rtos": "none",
+    "architecture": "flat",
+    "power_enabled": false,
+    "init_sources": [
+      "Drivers/BSP/Src/board_init.c",
+      "Drivers/BSP/Src/clock_init.c",
+      "Drivers/BSP/Src/nvic_init.c",
+      "Drivers/BSP/Src/uart_init.c"
+    ],
+    "init_headers": [
+      "Drivers/BSP/Inc/board_init.h",
+      "Drivers/BSP/Inc/clock_init.h",
+      "Drivers/BSP/Inc/nvic_init.h",
+      "Drivers/BSP/Inc/uart_init.h"
+    ],
+    "entry_source": "Drivers/BSP/Src/board_init.c",
+    "entry_header": "Drivers/BSP/Inc/board_init.h",
+    "rtos_hw_init": null,
+    "power_init": null,
+    "hardware_capabilities": "outputs/s5a/hardware_capabilities.json",
+    "ide_pending_files": "outputs/s5a/ide_pending_files.json",
+    "error": null,
+    "updated_at": "2026-12-04T11:14:04",
+    "incremental": false,
+    "changed_modules": [
+      "board_init",
+      "clock_init",
+      "nvic_init"
+    ]
+  },
+  "s5c": {
+    "status": "skipped",
+    "rtos": "none",
+    "architecture": "flat",
+    "power_enabled": false,
+    "error": null,
+    "updated_at": "2026-12-04T11:14:05"
+  }
+}

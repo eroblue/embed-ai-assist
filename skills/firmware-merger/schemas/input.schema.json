@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "platform": {
+      "const": "stm32f103zet6"
+    },
+    "project": {
+      "type": "object",
+      "properties": {
+        "build_target": {
+          "const": "App"
+        },
+        "flash_offset": {
+          "const": 16384
+        }
+      },
+      "required": [
+        "build_target",
+        "flash_offset"
+      ],
+      "additionalProperties": true
+    },
+    "output_dir": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "platform",
+    "project"
+  ],
+  "additionalProperties": true
+}

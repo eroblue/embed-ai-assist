@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "name": "合并-烧录-启动验证",
+  "project_config": "../config.json",
+  "build_target": "App",
+  "steps": [
+    {
+      "id": "S6",
+      "skill": "firmware-merger",
+      "enabled": true,
+      "params": {}
+    },
+    {
+      "id": "S9",
+      "skill": "flash",
+      "enabled": true,
+      "params": {}
+    },
+    {
+      "id": "S10",
+      "skill": "serial-monitor",
+      "enabled": true,
+      "params": {
+        "port": "COM14",
+        "baudrate": 115200,
+        "bytesize": 8
+      }
+    },
+    {
+      "id": "S11",
+      "skill": "log-analyzer",
+      "enabled": true,
+      "params": {}
+    }
+  ]
+}

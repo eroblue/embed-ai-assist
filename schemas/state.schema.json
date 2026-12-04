@@ -78,7 +78,7 @@
     },
     "firmware": {
       "type": ["object", "null"],
-      "description": "firmware-merger (S6) 写入：合并固件路径 firmware.merged.path（Boot + App、多核、OTA 包等）"
+      "description": "firmware-merger (S6) 写入 App 目标；firmware.status=done 时 merged_path 指向合并 BIN，merged_base_address 是烧录基址。字段契约见 skills/firmware-merger/schemas/output.schema.json。"
     },
     "test": {
       "type": ["object", "null"],
