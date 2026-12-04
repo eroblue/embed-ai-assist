@@ -27,13 +27,15 @@ embed-ai-assist/
 │   ├── circuit-investigator/            # S4 电路侦查（S1×S3 交叉验证 → 硬件事实）
 │   ├── hardware-initializer/            # S5a 硬件初始化（时钟/GPIO/NVIC/外设 → Drivers/BSP/）
 │   ├── port-contract-and-app/           # S5b Port 契约 + APP（已实现，rule/Agent 三段式 + 流程图驱动增量）
-│   └── port-implementer/                # S5c Port 实现（已实现，rule/Agent 三段式 + 能力缺口前置 + per-peripheral 增量生成 + code-fix 分支）
+│   ├── port-implementer/                # S5c Port 实现（已实现，rule/Agent 三段式 + 能力缺口前置 + per-peripheral 增量生成 + code-fix 分支）
+│   ├── firmware-merger/                 # S6 合并 Boot 与 APP1，生成镜像与校验清单
 │   ├── toolchain-setup/                 # S7a 工具链检测与安装（已实现一期：检测跳过 + 手动指引；可选旁路技能）
 │   ├── build/                           # S7b 编译构建（已实现：Keil/GCC-Make CLI 全链路 + Makefile/链接脚本自动生成 + 日志解析 + bin/hex 转换 + GUI 机制框架）
 │   ├── unit-test/                       # S8 主机侧 C 单元测试（范围选择 + Agent 用例/Mock + 编译运行/结果校验）
 │   ├── flash/                           # S9 烧录（已实现一期：J-Link Commander CLI 全链路；jflash/stlink/openocd/pyocd/GUI 按演进路径）
 │   ├── serial-monitor/                  # S10 串口采集（Windows Tkinter GUI + CLI；RX-only，原始/可读日志与会话清单）
-│   └── log-analyzer/                    # S11 日志现象提取（错误/关键流程/重复记录 + 证据引用）
+│   ├── log-analyzer/                    # S11 日志现象提取（错误/关键流程/重复记录 + 证据引用）
+│   └── workflow-runner/                 # S12 配置和监控命名工作流
 ├── platforms/                           # 共享的芯片资料库（只读）
 │   ├── stm32f103zet6/
 │   │   ├── datasheets/                  # PDF 手册（人类阅读）
@@ -65,7 +67,7 @@ embed-ai-assist/
 │   │   ├── docs/                        # 输入文档（功能/软件规格书，S2/S5b 读取）
 │   │   ├── references/                  # 参考材料（demos/ sdk/ existing_project/）
 │   │   ├── schematic/                   # 本示例的原理图
-│   │   ├── outputs/                     # 跨工程产物（合并固件等）
+│   │   ├── workflows/                   # S12 命名方案（编译、合并与上板验证）
 │   │   ├── App/                         # 目标工程（build_target 缺省 App）
 │   │   │   ├── state.json               # 运行时状态（每目标独立）
 │   │   │   ├── MDK-ARM/                 # IDE 工程目录（IAR 为 IAR/，8 位为 Project/；编译输出在 Objects/）
@@ -79,6 +81,7 @@ embed-ai-assist/
 │                                        #   IDE 目录为 Project/，S5a SFR 直访生成 board_init 等 5 模块）
 ├── projects/                           # 实际项目工作区
 │   └── my_project/                     # 结构同 examples（App/ + BootLoader/ 双工程）
+├── tools/                               # Windows 工具（固件合并、串口采集、工作流配置）
 ├── schemas/                             # 全局契约（config/state schema）
 ├── workflows/                           # 工作流定义
 ├── docs/                                # 文档（skill 模板、skill_requirements/）
@@ -211,14 +214,14 @@ embed-ai-assist/
 | S5a | hardware-initializer | 核心处理 | 平台相关硬件初始化 + 硬件能力清单 | 已实现 |
 | S5b | port-contract-and-app | 核心处理 | Port 契约 + APP/协议/驱动（平台无关；S2/S4 均可选降级） | 已实现 |
 | S5c | port-implementer | 核心处理 | Port 实现（依赖 S5a 能力清单 + S5b 契约；per-peripheral 增量生成 + code-fix 维护入口） | 已实现 |
-| S6 | [firmware-merger](skills/firmware-merger/SKILL.md) | 编译构建 | 合并 Boot 与 APP1 的 BIN，输出镜像、SHA256 清单及 S9 烧录基址 | 首版支持 STM32F103ZET6，可独立运行或通过 S12 调用 |
+| S6 | [firmware-merger](skills/firmware-merger/SKILL.md) | 编译构建 | 合并 Boot 与 APP1 的 BIN，输出镜像、SHA256 清单及 S9 烧录基址 | STM32F103ZET6 首版已完成上板启动验证，可独立运行或通过 S12 调用 |
 | S7a | toolchain-setup | 编译构建 | 工具链检测与安装（**可选旁路技能**：已就绪直接 `skipped`；开源工具经用户确认后引导安装并回填 `tool_paths`——全项目唯一 config 写入例外；Keil/IAR/厂家 IDE 仅手动指引） | 已实现（一期：检测跳过 + 手动指引） |
 | S7b | build | 编译构建 | 调用工具链编译工程，双机制：CLI（Keil / IAR / GCC Make / CMake，纯 rule；显式 `gcc_make` 无 Makefile 时自动生成 Makefile + 链接脚本）+ GUI（厂家 IDE 无 CLI 时 Agent 发送编译快捷键，如辉芒微/和泰）；必须产出 bin 供 S6 | 已实现（Keil / GCC-Make CLI 全链路实测通过；IAR/CMake/GUI 按演进路径） |
 | S8 | unit-test | 编译构建 | 主机侧 C 单元测试：候选模块清单、关键/指定/比例/源码变更范围选择、Agent 用例与 Mock、规则层编译运行和结果报告；测试代码放目标工程 `tests/unit/` | 已实现首版（STM32 示例 10 个模块、39 个用例主机实测通过；另 14 个硬件适配模块需实机验证；候选清单比例为暂定值） |
-| S9 | flash | 烧录部署 | 烧录固件到目标板：固件优先级链（`--firmware` > S6 合并固件 > s7b hex > s7b bin，地址=flash_base+offset）→ release/ 发布（SHA256 现场比对，烧的即发布的）→ CLI 烧录 + 日志特征判定；四段式 prepare → flash → analyze（仅失败）→ validate | 已实现（一期：J-Link Commander CLI 全链路实测通过；jflash/stlink/openocd/pyocd/GUI 按演进路径，配置后报错提示） |
+| S9 | flash | 烧录部署 | 烧录固件到目标板：固件优先级链（`--firmware` > S6 合并固件 > s7b hex > s7b bin；S6 镜像使用合并基址，单独 App BIN 使用 flash_base+offset）→ release/ 发布（SHA256 现场比对，烧的即发布的）→ CLI 烧录 + 日志特征判定；四段式 prepare → flash → analyze（仅失败）→ validate | 已实现（一期：J-Link Commander CLI 全链路实测通过；jflash/stlink/openocd/pyocd/GUI 按演进路径，配置后报错提示） |
 | S10 | serial-monitor | 调试监控 | Windows GUI 主入口 + CLI 高级入口；RX-only 采集、实时显示、独立会话落盘 | 已实现并完成硬件闭环实测（COM128；GUI 开始/停止、日志落盘与 validate 校验通过） |
 | S11 | log-analyzer | 调试监控 | 提取日志错误、关键运行流程、重复现象和事件顺序；每项结论引用可回查证据 | 初版已实现并完成实测（STM32F103ZET6 串口日志分析报告已生成，证据引用校验通过） |
-| S12 | workflow-runner | 编排 | PyQt6 配置命名工作流方案；Agent 按方案执行，GUI 显示各 Skill 进度与耗时 | 初版已实现并完成闭环实测（STM32F103ZET6：S7b → S8 → S9 → S10 → S11） |
+| S12 | workflow-runner | 编排 | PyQt6 配置命名工作流方案；Agent 按方案执行，GUI 显示各 Skill 进度与耗时 | 初版已实现并完成闭环实测（STM32F103ZET6：构建测试流程 S7b → S8 → S9 → S10 → S11，以及合并验证流程 S6 → S9 → S10 → S11） |
 
 新 Skill 按 `docs/skill_template.md` 模板生成。
 
@@ -372,6 +375,25 @@ S12 初版双击仓库根目录的 `tools/EmbedAI-S12.exe` 打开界面；同目
 显示的“执行 S12，配置文件：…”粘贴到当前项目 Agent 对话中。Agent 按
 `skills/workflow-runner/SKILL.md` 调用所选 Skill，并通过 `scripts/progress.py` 记录进度；
 GUI 的“运行监控”页读取各步耗时。各 Skill 仍可按「快速开始」单独执行。
+
+### STM32F103ZET6 固件合并与启动验证
+
+先分别用 S7b 编译 BootLoader 和 App。示例的 Boot 从 `0x08000000` 启动，APP1 链接到 `0x08004000`。S6 默认读取两个目标最近的成功构建记录，将 `merge.bin` 和 `merge_manifest.json` 写入 `App/outputs/s6/<run_id>/`，并在 App 状态中登记镜像路径与烧录基址。
+
+| 用途 | 执行入口 |
+| --- | --- |
+| 独立执行 S6 | 在仓库根目录运行 `python skills/firmware-merger/scripts/merge.py --config examples/stm32f103zet6/config.json` |
+| 手动选择 BIN 合并 | 双击 `tools/EmbedAI-FirmwareMerge.exe` 选择 Boot、APP1 和输出位置。CLI 参数见 [Windows 工具说明](tools/README.md)。 |
+| 用 S12 单独运行 S6 | 使用 [merge-only.json](examples/stm32f103zet6/workflows/merge-only.json)。 |
+| 用 S12 验证上板启动 | 使用 [合并-烧录-启动验证.json](examples/stm32f103zet6/workflows/合并-烧录-启动验证.json)。S9 读取 S6 镜像并通过 J-Link 校验，S10 采集串口，S11 分析启动顺序。 |
+
+上板方案预设 COM14、115200、8N1，运行前按本机端口调整 S10 参数。在仓库根目录打开 Agent 后输入：
+
+```text
+执行 S12，配置文件：examples/stm32f103zet6/workflows/合并-烧录-启动验证.json
+```
+
+STM32F103ZET6 实测中，J-Link 校验通过，复位后串口依次出现 `BOOT: start`、`APP: running` 和三帧环境数据，确认 BootLoader 已跳转至 APP1。三帧数据均带有 `SENSOR_FAULT` 告警，传感器状态仍待排查。
 
 ## 许可证
 
